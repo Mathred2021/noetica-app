@@ -1,0 +1,8 @@
+{
+  "name": "Noetica",
+  "description": "Track your reading progress and don't forget what you have already read by spaced repetition reminders to boost retention.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
