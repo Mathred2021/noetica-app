@@ -12,8 +12,8 @@ export function MobileLayout() {
   ];
 
   return (
-    <div className="min-h-screen bg-stone-50 flex justify-center">
-      <div className="w-full max-w-md bg-white shadow-xl shadow-stone-200/50 min-h-screen flex flex-col relative overflow-hidden">
+    <div className="min-h-screen bg-black flex justify-center">
+      <div className="w-full max-w-md bg-[#0a0a0a] shadow-2xl shadow-black min-h-screen flex flex-col relative overflow-hidden border-x border-neutral-900">
         
         {/* Main Content Area */}
         <main className="flex-1 overflow-y-auto pb-24">
@@ -21,7 +21,7 @@ export function MobileLayout() {
         </main>
 
         {/* Bottom Navigation */}
-        <nav className="absolute bottom-0 w-full bg-white border-t border-stone-100 pb-safe">
+        <nav className="absolute bottom-0 w-full bg-[#0a0a0a] border-t border-neutral-900 pb-safe">
           <div className="flex justify-around items-center p-3">
             {navItems.map((item) => {
               const isActive = location.pathname === item.path;
@@ -31,8 +31,8 @@ export function MobileLayout() {
                   onClick={() => navigate(item.path)}
                   className={`flex flex-col items-center p-2 rounded-xl transition-all ${
                     isActive 
-                      ? 'text-blue-600 scale-110' 
-                      : 'text-stone-400 hover:text-stone-600'
+                      ? 'text-blue-500 scale-110' 
+                      : 'text-neutral-500 hover:text-neutral-300'
                   }`}
                 >
                   <item.icon size={24} strokeWidth={isActive ? 2.5 : 2} />

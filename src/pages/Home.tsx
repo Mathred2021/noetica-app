@@ -38,12 +38,12 @@ export function Home() {
       animate={{ opacity: 1, y: 0 }}
       className="p-6 pb-32"
     >
-      <h1 className="text-2xl font-bold text-stone-900 mb-6 text-right">📚 مساحتك المعرفية</h1>
+      <h1 className="text-2xl font-bold text-white mb-6 text-right">📚 مساحتك المعرفية</h1>
 
       {/* Review Card */}
       <button
         onClick={() => navigate('/review')}
-        className="w-full bg-blue-600 p-6 rounded-2xl mb-4 text-right relative overflow-hidden transition-transform hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-blue-600/20"
+        className="w-full bg-blue-600 p-6 rounded-2xl mb-4 text-right relative overflow-hidden transition-transform hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-blue-900/20"
       >
         <div className="relative z-10 flex flex-col items-end">
           <div className="flex items-center gap-2 mb-2 text-white/90">
@@ -66,33 +66,33 @@ export function Home() {
       {/* Add Note Button */}
       <button
         onClick={() => navigate('/add-note')}
-        className="w-full bg-stone-100 p-5 rounded-2xl mb-8 flex items-center justify-between transition-colors hover:bg-stone-200"
+        className="w-full bg-neutral-900 border border-neutral-800 p-5 rounded-2xl mb-8 flex items-center justify-between transition-colors hover:bg-neutral-800"
       >
-        <div className="bg-white p-2 rounded-lg shadow-sm text-stone-600">
+        <div className="bg-neutral-800 p-2 rounded-lg text-neutral-400">
           <PlusSquare size={20} />
         </div>
-        <span className="text-stone-700 font-medium">أضف ملاحظة أو اقتباس</span>
+        <span className="text-neutral-200 font-medium">أضف ملاحظة أو اقتباس</span>
       </button>
 
       {/* Books List */}
       <div className="flex items-center justify-between mb-4">
-        <span className="text-stone-400 text-sm font-medium">{books.length}</span>
-        <h3 className="text-lg font-bold text-stone-800">كتبك</h3>
+        <span className="text-neutral-500 text-sm font-medium">{books.length}</span>
+        <h3 className="text-lg font-bold text-neutral-200">كتبك</h3>
       </div>
       
       <div className="space-y-3">
         {books.length === 0 ? (
-          <div className="text-center p-8 border-2 border-dashed border-stone-200 rounded-2xl text-stone-400 text-sm">
+          <div className="text-center p-8 border-2 border-dashed border-neutral-800 rounded-2xl text-neutral-500 text-sm">
             لم تقم بإضافة أي كتب بعد
           </div>
         ) : (
           books.map((book) => (
-            <div key={book.id} className="bg-white p-4 rounded-xl border border-stone-100 shadow-sm flex items-start justify-end gap-4">
+            <div key={book.id} className="bg-[#111] p-4 rounded-xl border border-neutral-800 flex items-start justify-end gap-4">
               <div className="flex-1 text-right">
-                <h4 className="text-stone-900 font-semibold">{book.title}</h4>
-                <p className="text-stone-500 text-xs mt-1">{book.author}</p>
+                <h4 className="text-neutral-200 font-semibold">{book.title}</h4>
+                <p className="text-neutral-500 text-xs mt-1">{book.author}</p>
               </div>
-              <div className="bg-stone-50 p-3 rounded-lg text-stone-400">
+              <div className="bg-neutral-900 p-3 rounded-lg text-neutral-400">
                 <BookOpen size={20} />
               </div>
             </div>

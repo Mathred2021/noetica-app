@@ -23,13 +23,13 @@ export function Auth() {
   }
 
   return (
-    <div className="flex h-screen items-center justify-center bg-stone-50 p-6">
-      <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-xl shadow-stone-200/50">
-        <h1 className="text-3xl font-bold text-center text-stone-900">📚 Reading Memory</h1>
-        <p className="text-center text-stone-500 mt-2 mb-8">تذكّر ما تقرأه</p>
+    <div className="flex h-screen items-center justify-center bg-black p-6">
+      <div className="w-full max-w-md bg-[#111] border border-neutral-800 p-8 rounded-2xl shadow-2xl">
+        <h1 className="text-3xl font-bold text-center text-white">📚 Reading Memory</h1>
+        <p className="text-center text-neutral-400 mt-2 mb-8">تذكّر ما تقرأه</p>
         
         {sent ? (
-          <div className="bg-emerald-50 text-emerald-800 p-4 rounded-xl text-center border border-emerald-100">
+          <div className="bg-emerald-900/30 text-emerald-400 p-4 rounded-xl text-center border border-emerald-800/50">
             تم الإرسال ✓ تحقق من بريدك الإلكتروني لتسجيل الدخول
           </div>
         ) : (
@@ -39,7 +39,7 @@ export function Auth() {
               placeholder="بريدك الإلكتروني"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-stone-50 border border-stone-200 rounded-xl p-4 text-right focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow"
+              className="w-full bg-neutral-900 border border-neutral-800 text-white rounded-xl p-4 text-right focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow"
               required
             />
             <button

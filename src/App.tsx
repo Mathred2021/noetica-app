@@ -33,8 +33,8 @@ export default function App() {
 
   if (loading) {
     return (
-      <div className="flex h-screen items-center justify-center bg-stone-50">
-        <p className="text-stone-500">جاري التحميل...</p>
+      <div className="flex h-screen items-center justify-center bg-black">
+        <p className="text-neutral-500">جاري التحميل...</p>
       </div>
     );
   }
