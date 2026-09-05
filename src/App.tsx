@@ -1,63 +1,57 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { useEffect } from 'react';
-import { supabase } from './lib/supabase';
+import { useEffect, useState } from 'react';
+import { supabase } from './services/api';
 import { MobileLayout } from './components/MobileLayout';
 import { Home } from './pages/Home';
-import { Library } from './pages/Library';
+import { AddNote } from './pages/AddNote';
 import { Review } from './pages/Review';
-import { Settings } from './pages/Settings';
-import { BookDetails } from './pages/BookDetails';
-import { WelcomeScreen } from './pages/Welcome';
 import { Auth } from './pages/Auth';
-import { useStore } from './store/useStore';
 
-function ProtectedRoute({ children }: { children: React.ReactNode }) {
-  const { hasSeenWelcome, isAuthenticated, isGuest } = useStore();
-  
-  if (!hasSeenWelcome) return <Navigate to="/welcome" replace />;
-  if (!isAuthenticated && !isGuest) return <Navigate to="/auth" replace />;
-  
+function ProtectedRoute({ children, session }: { children: React.ReactNode, session: any }) {
+  if (!session) return <Navigate to="/auth" replace />;
   return <>{children}</>;
 }
 
 export default function App() {
-  const { setAuth, logout } = useStore();
+  const [session, setSession] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Check active session on startup
     supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session?.user) {
-        setAuth(session.user.id, session.access_token);
-      }
+      setSession(session);
+      setLoading(false);
     });
 
-    // Listen for auth changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (session?.user) {
-        setAuth(session.user.id, session.access_token);
-      } else if (event === 'SIGNED_OUT') {
-        logout();
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      (_event, session) => {
+        setSession(session);
       }
-    });
+    );
 
     return () => subscription.unsubscribe();
-  }, [setAuth, logout]);
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="flex h-screen items-center justify-center bg-stone-50">
+        <p className="text-stone-500">جاري التحميل...</p>
+      </div>
+    );
+  }
 
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/welcome" element={<WelcomeScreen />} />
-        <Route path="/auth" element={<Auth />} />
+        <Route path="/auth" element={session ? <Navigate to="/" replace /> : <Auth />} />
         
-        <Route element={<ProtectedRoute><MobileLayout /></ProtectedRoute>}>
+        <Route element={<ProtectedRoute session={session}><MobileLayout /></ProtectedRoute>}>
           <Route path="/" element={<Home />} />
-          <Route path="/library" element={<Library />} />
-          <Route path="/book/:id" element={<BookDetails />} />
+          <Route path="/add-note" element={<AddNote />} />
           <Route path="/review" element={<Review />} />
-          <Route path="/settings" element={<Settings />} />
         </Route>
       </Routes>
     </BrowserRouter>
   );
 }
+
 
